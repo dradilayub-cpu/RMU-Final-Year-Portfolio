@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMU Final Year MBBS Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --teal: #1a6b5a;
+    --teal-light: #22876f;
+    --gold: #c9913d;
+    --gold-light: #e8b96a;
+    --cream: #f8f4ef;
+    --white: #ffffff;
+    --gray-100: #f1ede8;
+    --gray-200: #e2dcd4;
+    --gray-400: #9a8f83;
+    --gray-600: #5c5347;
+    --red-soft: #c0392b;
+    --blue-soft: #2980b9;
+    --green-soft: #27ae60;
+    --purple-soft: #8e44ad;
+    --shadow-sm: 0 2px 8px rgba(13,27,42,0.08);
+    --shadow-md: 0 4px 20px rgba(13,27,42,0.12);
+    --shadow-lg: 0 8px 40px rgba(13,27,42,0.18);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ─────────────────────────────────── */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: var(--shadow-lg);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+    border-bottom: 2px solid var(--teal);
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .logo-badge {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--white);
+    box-shadow: 0 0 0 3px rgba(26,107,90,0.3);
+  }
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 600;
+    color: var(--white); letter-spacing: 0.3px;
+  }
+  .logo-text p { font-size: 11px; color: var(--gold-light); letter-spacing: 1.5px; text-transform: uppercase; }
+  .header-right { display: flex; align-items: center; gap: 20px; }
+  .date-display {
+    font-size: 12px; color: var(--gray-400);
+    font-family: 'DM Mono', monospace;
+  }
+  .today-btn {
+    background: var(--teal); color: white;
+    border: none; padding: 8px 18px; border-radius: 8px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .today-btn:hover { background: var(--teal-light); }
+
+  /* ── NAV TABS ───────────────────────────────── */
+  .nav-tabs {
+    display: flex; gap: 0;
+    padding: 0 32px;
+    background: var(--navy);
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 12px 22px;
+    font-size: 13px; font-weight: 500;
+    color: var(--gray-400);
+    cursor: pointer; border: none; background: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .nav-tab:hover { color: var(--white); }
+  .nav-tab.active { color: var(--gold-light); border-bottom-color: var(--gold); }
+  .nav-tab .tab-icon { font-size: 15px; }
+
+  /* ── LAYOUT ─────────────────────────────────── */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 100px);
+  }
+
+  /* ── SIDEBAR ────────────────────────────────── */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--gray-200);
+    padding: 24px 20px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .student-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a2f47 100%);
+    border-radius: var(--radius);
+    padding: 20px;
+    color: white;
+    position: relative; overflow: hidden;
+  }
+  .student-card::before {
+    content: '';
+    position: absolute; top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    background: rgba(26,107,90,0.3);
+    border-radius: 50%;
+  }
+  .student-avatar {
+    width: 54px; height: 54px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .student-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .student-meta { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+  .student-id { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold-light); margin-top: 6px; }
+
+  .sidebar-section h3 {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray-400); margin-bottom: 10px;
+  }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-chip {
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-chip .num {
+    font-size: 22px; font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    color: var(--teal);
+    display: block;
+  }
+  .stat-chip .lbl { font-size: 10px; color: var(--gray-400); }
+
+  .mini-calendar { }
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cal-month { font-size: 13px; font-weight: 600; }
+  .cal-nav { background: none; border: none; cursor: pointer; color: var(--gray-400); font-size: 16px; padding: 2px 6px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-day-label { font-size: 9px; text-align: center; color: var(--gray-400); font-weight: 600; padding: 4px 0; }
+  .cal-day {
+    font-size: 11px; text-align: center;
+    padding: 5px 2px; border-radius: 5px;
+    cursor: pointer; color: var(--gray-600);
+    transition: background 0.15s;
+  }
+  .cal-day:hover { background: var(--gray-100); }
+  .cal-day.today { background: var(--teal); color: white; font-weight: 600; }
+  .cal-day.has-entry { position: relative; }
+  .cal-day.has-entry::after {
+    content: ''; position: absolute;
+    bottom: 1px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 4px;
+    background: var(--gold); border-radius: 50%;
+  }
+  .cal-day.empty { visibility: hidden; }
+
+  /* ── CONTENT AREA ───────────────────────────── */
+  .content-area { padding: 28px 32px; }
+
+  /* PAGE HEADERS */
+  .page-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--navy);
+  }
+  .page-subtitle { font-size: 13px; color: var(--gray-400); margin-top: 3px; }
+  .add-btn {
+    background: var(--teal);
+    color: white; border: none;
+    padding: 10px 20px; border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 7px;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: var(--shadow-sm);
+  }
+  .add-btn:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  /* SECTION CARD */
+  .section-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+  }
+  .section-card-header {
+    padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .section-card-title {
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    font-size: 14px;
+  }
+  .badge-teal { background: rgba(26,107,90,0.12); color: var(--teal); }
+  .badge-gold { background: rgba(201,145,61,0.12); color: var(--gold); }
+  .badge-red { background: rgba(192,57,43,0.12); color: var(--red-soft); }
+  .badge-blue { background: rgba(41,128,185,0.12); color: var(--blue-soft); }
+  .badge-purple { background: rgba(142,68,173,0.12); color: var(--purple-soft); }
+
+  .section-card-body { padding: 16px 20px; }
+
+  /* FORM ELEMENTS */
+  .form-row { display: grid; gap: 14px; margin-bottom: 14px; }
+  .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-row.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 11px; font-weight: 600; color: var(--gray-400); letter-spacing: 0.8px; text-transform: uppercase; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 72px; }
+
+  /* ENTRY TABLE */
+  .entry-table { width: 100%; border-collapse: collapse; }
+  .entry-table th {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--gray-400);
+    padding: 10px 14px; text-align: left;
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .entry-table td {
+    padding: 11px 14px; font-size: 13px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+  }
+  .entry-table tr:last-child td { border-bottom: none; }
+  .entry-table tr:hover td { background: rgba(26,107,90,0.03); }
+
+  /* TAGS / PILLS */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 500;
+  }
+  .tag-teal { background: rgba(26,107,90,0.1); color: var(--teal); }
+  .tag-gold { background: rgba(201,145,61,0.1); color: var(--gold); }
+  .tag-red { background: rgba(192,57,43,0.1); color: var(--red-soft); }
+  .tag-blue { background: rgba(41,128,185,0.1); color: var(--blue-soft); }
+  .tag-purple { background: rgba(142,68,173,0.1); color: var(--purple-soft); }
+  .tag-gray { background: var(--gray-100); color: var(--gray-600); }
+
+  .delete-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--gray-400); font-size: 15px;
+    transition: color 0.15s;
+    padding: 2px 6px; border-radius: 4px;
+  }
+  .delete-btn:hover { color: var(--red-soft); background: rgba(192,57,43,0.06); }
+
+  /* DAILY LOG SUMMARY BAR */
+  .day-summary {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .day-chip {
+    background: white; border: 1.5px solid var(--gray-200);
+    border-radius: 10px; padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; box-shadow: var(--shadow-sm);
+    flex: 1; min-width: 110px;
+  }
+  .day-chip .chip-icon { font-size: 18px; }
+  .day-chip .chip-count { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--teal); }
+  .day-chip .chip-label { font-size: 10px; color: var(--gray-400); }
+
+  /* PROGRESS / REFLECTIONS */
+  .reflection-box {
+    background: linear-gradient(135deg, rgba(26,107,90,0.05), rgba(201,145,61,0.05));
+    border: 1px dashed var(--teal);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .reflection-box label { font-size: 12px; font-weight: 600; color: var(--teal); margin-bottom: 8px; display: block; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--navy); color: white;
+    padding: 12px 20px; border-radius: 10px;
+    font-size: 13px; font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    border-left: 3px solid var(--teal);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,27,42,0.6); backdrop-filter: blur(4px);
+    z-index: 200; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 18px;
+    padding: 28px; max-width: 600px; width: 90%;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.25s ease;
+    max-height: 85vh; overflow-y: auto;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--gray-400); }
+  .modal-close:hover { color: var(--navy); }
+  .modal-footer { margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end; }
+  .btn-primary {
+    background: var(--teal); color: white;
+    border: none; padding: 10px 24px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--teal-light); }
+  .btn-secondary {
+    background: var(--gray-100); color: var(--gray-600);
+    border: none; padding: 10px 20px; border-radius: 8px;
+    font-size: 14px; cursor: pointer; font-weight: 500;
+  }
+  .btn-secondary:hover { background: var(--gray-200); }
+
+  /* PAGE SECTIONS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* COMPETENCY GRID */
+  .competency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .competency-item {
+    background: var(--gray-100); border-radius: var(--radius-sm);
+    padding: 14px; border-left: 3px solid var(--teal);
+  }
+  .competency-item h4 { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .progress-bar { height: 5px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--teal); border-radius: 3px; transition: width 0.5s; }
+  .competency-count { font-size: 11px; color: var(--gray-400); margin-top: 5px; }
+
+  /* PRINT */
+  @media print {
+    header, .sidebar, .nav-tabs { display: none; }
+    .main-layout { grid-template-columns: 1fr; }
+    .content-area { padding: 0; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .form-row.cols-3, .form-row.cols-4 { grid-template-columns: 1fr 1fr; }
+    .competency-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .empty-state {
+    text-align: center; padding: 40px 20px; color: var(--gray-400);
+  }
+  .empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── WARD ROUND TIMELINE ─── */
+  .timeline { padding: 8px 0; }
+  .timeline-item {
+    display: flex; gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    min-width: 50px; padding-top: 2px;
+  }
+  .timeline-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--teal); margin-top: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(26,107,90,0.15);
+  }
+  .timeline-content { flex: 1; }
+  .timeline-content .tc-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .timeline-content .tc-detail { font-size: 12px; color: var(--gray-400); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-badge">R</div>
+      <div class="logo-text">
+        <h1>Rawalpindi Medical University</h1>
+        <p>Final Year MBBS · Clinical Portfolio</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="date-display" id="currentDateDisplay"></span>
+      <button class="today-btn" onclick="exportPortfolio()">⬇ Export</button>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPage('daily')" data-page="daily"><span class="tab-icon">📅</span> Daily Log</button>
+    <button class="nav-tab" onclick="switchPage('ward')" data-page="ward"><span class="tab-icon">🏥</span> Ward Rounds</button>
+    <button class="nav-tab" onclick="switchPage('teaching')" data-page="teaching"><span class="tab-icon">📚</span> Teaching Sessions</button>
+    <button class="nav-tab" onclick="switchPage('history')" data-page="history"><span class="tab-icon">📋</span> History Taking</button>
+    <button class="nav-tab" onclick="switchPage('ot')" data-page="ot"><span class="tab-icon">🔪</span> OT Procedures</button>
+    <button class="nav-tab" onclick="switchPage('opd')" data-page="opd"><span class="tab-icon">🩺</span> OPD Cases</button>
+    <button class="nav-tab" onclick="switchPage('er')" data-page="er"><span class="tab-icon">🚨</span> ER Cases</button>
+    <button class="nav-tab" onclick="switchPage('summary')" data-page="summary"><span class="tab-icon">📊</span> Summary</button>
+  </nav>
+</header>
+
+<div class="main-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="student-card">
+      <div class="student-avatar" id="avatarInitials">--</div>
+      <div class="student-name" id="sidebarName">Student Name</div>
+      <div class="student-meta">
+        Final Year MBBS<br>
+        Rawalpindi Medical University<br>
+        <span id="sidebarUnit">Unit: —</span>
+      </div>
+      <div class="student-id" id="sidebarReg">Reg #: ——</div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>This Month</h3>
+      <div class="stats-grid">
+        <div class="stat-chip"><span class="num" id="statPatients">0</span><span class="lbl">Patients</span></div>
+        <div class="stat-chip"><span class="num" id="statOT">0</span><span class="lbl">Procedures</span></div>
+        <div class="stat-chip"><span class="num" id="statTeaching">0</span><span class="lbl">Lectures</span></div>
+        <div class="stat-chip"><span class="num" id="statDays">0</span><span class="lbl">Days Logged</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Calendar</h3>
+      <div class="mini-calendar">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+          <span class="cal-month" id="calMonthLabel"></span>
+          <button class="cal-nav" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Quick Setup</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="studentName" placeholder="Full name" oninput="updateStudentInfo()">
+      </div>
+      <div class="form-group">
+        <label>Reg Number</label>
+        <input type="text" id="regNumber" placeholder="e.g. 2020-RMU-0001" oninput="updateStudentInfo()">
+      </div>
+      <div class="form-group">
+        <label>Clinical Unit</label>
+        <select id="clinicalUnit" onchange="updateStudentInfo()">
+          <option value="">Select unit</option>
+          <option>Medicine Unit I</option>
+          <option>Medicine Unit II</option>
+          <option>Surgery Unit I</option>
+          <option>Surgery Unit II</option>
+          <option>Gynae & Obs Unit</option>
+          <option>Paediatrics Unit</option>
+          <option>Psychiatry Unit</option>
+          <option>ENT Unit</option>
+          <option>Eye Unit</option>
+          <option>Orthopaedics Unit</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content-area">
+
+    <!-- ═══ DAILY LOG PAGE ═══ -->
+    <div id="page-daily" class="page active">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Daily Log</div>
+          <div class="page-subtitle">Record your complete day — <span id="logDateLabel"></span></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input type="date" id="logDate" style="border:1.5px solid var(--gray-200);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;" onchange="updateLogDate()">
+          <button class="add-btn" onclick="saveDailyLog()">💾 Save Day</button>
+        </div>
+      </div>
+
+      <div class="day-summary" id="daySummary">
+        <div class="day-chip"><span class="chip-icon">🏥</span><div><div class="chip-count" id="dsWard">0</div><div class="chip-label">Ward Rounds</div></div></div>
+        <div class="day-chip"><span class="chip-icon">🩺</span><div><div class="chip-count" id="dsPatients">0</div><div class="chip-label">OPD Patients</div></div></div>
+        <div class="day-chip"><span class="chip-icon">🚨</span><div><div class="chip-count" id="dsER">0</div><div class="chip-label">ER Cases</div></div></div>
+        <div class="day-chip"><span class="chip-icon">🔪</span><div><div class="chip-count" id="dsOT">0</div><div class="chip-label">OT Seen</div></div></div>
+        <div class="day-chip"><span class="chip-icon">📚</span><div><div class="chip-count" id="dsTeach">0</div><div class="chip-label">Teaching</div></div></div>
+      </div>
+
+      <!-- Ward Round Quick Entry -->
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">
+            <span class="section-badge badge-teal">🏥</span> Ward Round — Today's Patients
+          </div>
+          <button class="add-btn" style="font-size:12px;padding:7px 14px;" onclick="openModal('wardModal')">+ Add Patient</button>
+        </div>
+        <div class="section-card-body">
+          <div id="wardTableWrap">
+            <div class="empty-state"><div class="empty-icon">🛏</div><p>No ward patients logged yet</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPD -->
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title"><span class="section-badge badge-blue">🩺</span> OPD Cases</div>
+          <button class="add-btn" style="font-size:12px;padding:7px 14px;" onclick="openModal('opdModal')">+ Add Case</button>
+        </div>
+        <div class="section-card-body"><div id="opdTableWrap"><div class="empty-state"><div class="empty-icon">🩺</div><p>No OPD cases yet</p></div></div></div>
+      </div>
+
+      <!-- ER -->
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title"><span class="section-badge badge-red">🚨</span> Emergency Cases</div>
+          <button class="add-btn" style="font-size:12px;padding:7px 14px;" onclick="openModal('erModal')">+ Add Case</button>
+        </div>
+        <div class="section-card-body"><div id="erTableWrap"><div class="empty-state"><div class="empty-icon">🚑</div><p>No ER cases yet</p></div></div></div>
+      </div>
+
+      <!-- Reflection -->
+      <div class="reflection-box">
+        <label>📝 Daily Reflection / Learning Points</label>
+        <textarea id="dailyReflection" placeholder="What did you learn today? Any challenging cases? Skills practiced?" style="width:100%;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--navy);outline:none;resize:vertical;min-height:80px;"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ WARD ROUNDS PAGE ═══ -->
+    <div id="page-ward" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Ward Rounds</div>
+          <div class="page-subtitle">All patients seen across all ward rounds</div>
+        </div>
+        <button class="add-btn" onclick="openModal('wardModal')">+ Add Patient</button>
+      </div>
+      <div class="section-card">
+        <div class="section-card-body" id="wardFullList">
+          <div class="empty-state"><div class="empty-icon">🛏</div><p>No ward rounds logged</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TEACHING SESSIONS PAGE ═══ -->
+    <div id="page-teaching" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Formal Teaching Sessions</div>
+          <div class="page-subtitle">Lectures, tutorials, and bedside teaching</div>
+        </div>
+        <button class="add-btn" onclick="openModal('teachModal')">+ Log Session</button>
+      </div>
+      <div class="section-card">
+        <div class="section-card-body">
+          <div id="teachTableWrap">
+            <div class="empty-state"><div class="empty-icon">📚</div><p>No teaching sessions logged yet</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ HISTORY TAKING PAGE ═══ -->
+    <div id="page-history" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">History Taking & Documentation</div>
+          <div class="page-subtitle">Structured patient history records</div>
+        </div>
+        <button class="add-btn" onclick="openModal('historyModal')">+ New History</button>
+      </div>
+      <div class="section-card">
+        <div class="section-card-body">
+          <div id="historyListWrap">
+            <div class="empty-state"><div class="empty-icon">📋</div><p>No history records yet</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ OT PAGE ═══ -->
+    <div id="page-ot" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">OT Procedures Observed</div>
+          <div class="page-subtitle">Surgical procedures observed or assisted</div>
+        </div>
+        <button class="add-btn" onclick="openModal('otModal')">+ Log Procedure</button>
+      </div>
+      <div class="section-card">
+        <div class="section-card-body">
+          <div id="otTableWrap">
+            <div class="empty-state"><div class="empty-icon">🔪</div><p>No OT procedures logged yet</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ OPD PAGE ═══ -->
+    <div id="page-opd" class="page">
+      <div class="page-header">
+        <div><div class="page-title">OPD Cases</div><div class="page-subtitle">Outpatient department cases</div></div>
+        <button class="add-btn" onclick="openModal('opdModal')">+ Add Case</button>
+      </div>
+      <div class="section-card">
+        <div class="section-card-body"><div id="opdFullWrap"><div class="empty-state"><div class="empty-icon">🩺</div><p>No OPD cases yet</p></div></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ ER PAGE ═══ -->
+    <div id="page-er" class="page">
+      <div class="page-header">
+        <div><div class="page-title">Emergency Room Cases</div><div class="page-subtitle">Emergency presentations and management</div></div>
+        <button class="add-btn" onclick="openModal('erModal')">+ Add Case</button>
+      </div>
+      <div class="section-card">
+        <div class="section-card-body"><div id="erFullWrap"><div class="empty-state"><div class="empty-icon">🚑</div><p>No ER cases yet</p></div></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ SUMMARY PAGE ═══ -->
+    <div id="page-summary" class="page">
+      <div class="page-header">
+        <div><div class="page-title">Portfolio Summary</div><div class="page-subtitle">Overall clinical exposure & competencies</div></div>
+        <button class="add-btn" onclick="window.print()">🖨 Print Portfolio</button>
+      </div>
+
+      <div class="day-summary">
+        <div class="day-chip"><span class="chip-icon">👥</span><div><div class="chip-count" id="sumTotal">0</div><div class="chip-label">Total Patients</div></div></div>
+        <div class="day-chip"><span class="chip-icon">🏥</span><div><div class="chip-count" id="sumWard">0</div><div class="chip-label">Ward Patients</div></div></div>
+        <div class="day-chip"><span class="chip-icon">🩺</span><div><div class="chip-count" id="sumOPD">0</div><div class="chip-label">OPD Cases</div></div></div>
+        <div class="day-chip"><span class="chip-icon">🚨</span><div><div class="chip-count" id="sumER">0</div><div class="chip-label">ER Cases</div></div></div>
+        <div class="day-chip"><span class="chip-icon">🔪</span><div><div class="chip-count" id="sumOT">0</div><div class="chip-label">OT Cases</div></div></div>
+        <div class="day-chip"><span class="chip-icon">📚</span><div><div class="chip-count" id="sumTeach">0</div><div class="chip-label">Lectures</div></div></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title"><span class="section-badge badge-teal">📊</span> Clinical Competencies Progress</div></div>
+        <div class="section-card-body">
+          <div class="competency-grid" id="competencyGrid">
+            <!-- generated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title"><span class="section-badge badge-gold">📋</span> Teaching Topics Covered</div></div>
+        <div class="section-card-body" id="teachTopicsWrap">
+          <div class="empty-state"><div class="empty-icon">📚</div><p>No teaching sessions logged</p></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════
+     MODALS
+════════════════════════════════ -->
+
+<!-- WARD MODAL -->
+<div class="modal-overlay" id="wardModalOverlay">
+  <div class="modal">
+    <div class="modal-title">🛏 Add Ward Patient <button class="modal-close" onclick="closeModal('wardModal')">×</button></div>
+    <div class="form-row cols-3">
+      <div class="form-group"><label>Date</label><input type="date" id="wDate"></div>
+      <div class="form-group"><label>Time</label><input type="time" id="wTime"></div>
+      <div class="form-group"><label>Ward</label>
+        <select id="wWard">
+          <option>Male Medical</option><option>Female Medical</option>
+          <option>Male Surgical</option><option>Female Surgical</option>
+          <option>Gynae</option><option>Paeds</option><option>ICU</option><option>HDU</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Patient Initials / ID</label><input type="text" id="wPatient" placeholder="e.g. M.A., 45M"></div>
+      <div class="form-group"><label>Bed No.</label><input type="text" id="wBed" placeholder="e.g. 12B"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Diagnosis</label><input type="text" id="wDiagnosis" placeholder="Primary diagnosis"></div>
+      <div class="form-group"><label>Status</label>
+        <select id="wStatus"><option>Admitted</option><option>Improving</option><option>Stable</option><option>Deteriorating</option><option>Discharged</option><option>LAMA</option><option>Expired</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Clinical Findings / Presentation</label><textarea id="wFindings" placeholder="Key findings, vitals, examination notes..."></textarea></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Investigations</label><input type="text" id="wInvest" placeholder="ECG, CBC, LFTs..."></div>
+      <div class="form-group"><label>Management Plan</label><input type="text" id="wPlan" placeholder="Treatment, medication changes..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('wardModal')">Cancel</button>
+      <button class="btn-primary" onclick="addWardEntry()">Add Patient</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEACH MODAL -->
+<div class="modal-overlay" id="teachModalOverlay">
+  <div class="modal">
+    <div class="modal-title">📚 Log Teaching Session <button class="modal-close" onclick="closeModal('teachModal')">×</button></div>
+    <div class="form-row cols-3">
+      <div class="form-group"><label>Date</label><input type="date" id="tDate"></div>
+      <div class="form-group"><label>Start Time</label><input type="time" id="tStart"></div>
+      <div class="form-group"><label>Duration</label>
+        <select id="tDuration"><option>30 min</option><option>45 min</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option></select>
+      </div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Topic</label><input type="text" id="tTopic" placeholder="e.g. Management of DKA"></div>
+      <div class="form-group"><label>Type</label>
+        <select id="tType"><option>Formal Lecture</option><option>Tutorial</option><option>Bedside Teaching</option><option>Grand Round</option><option>Case Presentation</option><option>Seminar</option><option>Skills Lab</option></select>
+      </div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Teacher / Supervisor</label><input type="text" id="tTeacher" placeholder="Dr. Name, Designation"></div>
+      <div class="form-group"><label>Subject</label>
+        <select id="tSubject"><option>Medicine</option><option>Surgery</option><option>Gynae & Obs</option><option>Paediatrics</option><option>Psychiatry</option><option>ENT</option><option>Ophthalmology</option><option>Orthopaedics</option><option>Radiology</option><option>Pathology</option><option>Pharmacology</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Key Learning Points</label><textarea id="tNotes" placeholder="Main takeaways from this session..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('teachModal')">Cancel</button>
+      <button class="btn-primary" onclick="addTeachEntry()">Save Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div class="modal-overlay" id="historyModalOverlay">
+  <div class="modal">
+    <div class="modal-title">📋 History Taking Record <button class="modal-close" onclick="closeModal('historyModal')">×</button></div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Date</label><input type="date" id="hDate"></div>
+      <div class="form-group"><label>Patient (initials + age/sex)</label><input type="text" id="hPatient" placeholder="e.g. Z.A., 32F"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Presenting Complaint</label><input type="text" id="hPC" placeholder="Chief complaint"></div>
+      <div class="form-group"><label>Duration</label><input type="text" id="hDuration" placeholder="e.g. 3 days, 2 weeks"></div>
+    </div>
+    <div class="form-row"><div class="form-group"><label>History of Presenting Illness</label><textarea id="hHPI" placeholder="Detailed HPI..."></textarea></div></div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Past Medical History</label><textarea id="hPMH" placeholder="DM, HTN, TB, surgeries..."></textarea></div>
+      <div class="form-group"><label>Drug History & Allergies</label><textarea id="hDrug" placeholder="Current medications, allergies..."></textarea></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Family History</label><input type="text" id="hFH" placeholder="Relevant family illnesses"></div>
+      <div class="form-group"><label>Social History</label><input type="text" id="hSH" placeholder="Occupation, smoking, alcohol..."></div>
+    </div>
+    <div class="form-row"><div class="form-group"><label>Examination Findings</label><textarea id="hExam" placeholder="General, systemic examination..."></textarea></div></div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Provisional Diagnosis</label><input type="text" id="hDx" placeholder="Your working diagnosis"></div>
+      <div class="form-group"><label>Supervisor Feedback</label><input type="text" id="hFeedback" placeholder="Feedback received"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('historyModal')">Cancel</button>
+      <button class="btn-primary" onclick="addHistoryEntry()">Save Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- OT MODAL -->
+<div class="modal-overlay" id="otModalOverlay">
+  <div class="modal">
+    <div class="modal-title">🔪 OT Procedure <button class="modal-close" onclick="closeModal('otModal')">×</button></div>
+    <div class="form-row cols-3">
+      <div class="form-group"><label>Date</label><input type="date" id="otDate"></div>
+      <div class="form-group"><label>OT No.</label><input type="text" id="otNum" placeholder="OT 1 / OT 2"></div>
+      <div class="form-group"><label>Start Time</label><input type="time" id="otTime"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Procedure</label><input type="text" id="otProc" placeholder="e.g. Appendicectomy"></div>
+      <div class="form-group"><label>Type</label>
+        <select id="otType"><option>Elective</option><option>Emergency</option><option>Semi-elective</option></select>
+      </div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Patient (initials/age/sex)</label><input type="text" id="otPatient" placeholder="e.g. H.K., 28M"></div>
+      <div class="form-group"><label>Diagnosis</label><input type="text" id="otDiag" placeholder="Pre-operative diagnosis"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Operating Surgeon</label><input type="text" id="otSurgeon" placeholder="Dr. Name"></div>
+      <div class="form-group"><label>Role</label>
+        <select id="otRole"><option>Observer</option><option>Assistant</option><option>Scrub</option><option>First Assist</option></select>
+      </div>
+    </div>
+    <div class="form-row"><div class="form-group"><label>Procedure Notes / Learning</label><textarea id="otNotes" placeholder="Key steps observed, learning points..."></textarea></div></div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('otModal')">Cancel</button>
+      <button class="btn-primary" onclick="addOTEntry()">Save Procedure</button>
+    </div>
+  </div>
+</div>
+
+<!-- OPD MODAL -->
+<div class="modal-overlay" id="opdModalOverlay">
+  <div class="modal">
+    <div class="modal-title">🩺 OPD Case <button class="modal-close" onclick="closeModal('opdModal')">×</button></div>
+    <div class="form-row cols-3">
+      <div class="form-group"><label>Date</label><input type="date" id="opdDate"></div>
+      <div class="form-group"><label>Time</label><input type="time" id="opdTime"></div>
+      <div class="form-group"><label>Clinic</label>
+        <select id="opdClinic"><option>General Medicine</option><option>Surgical OPD</option><option>Gynae OPD</option><option>Paediatrics OPD</option><option>Psychiatry OPD</option><option>ENT OPD</option><option>Eye OPD</option><option>Ortho OPD</option><option>Dermatology OPD</option><option>Cardiology OPD</option></select>
+      </div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Patient (initials/age/sex)</label><input type="text" id="opdPatient" placeholder="e.g. S.B., 55M"></div>
+      <div class="form-group"><label>Presenting Complaint</label><input type="text" id="opdPC" placeholder="Chief complaint"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Diagnosis</label><input type="text" id="opdDx" placeholder="Working/confirmed diagnosis"></div>
+      <div class="form-group"><label>Disposition</label>
+        <select id="opdDisp"><option>Discharged home</option><option>Admitted</option><option>Follow-up</option><option>Referred</option><option>Investigations ordered</option></select>
+      </div>
+    </div>
+    <div class="form-row"><div class="form-group"><label>Management / Notes</label><textarea id="opdNotes" placeholder="Treatment given, prescription, special notes..."></textarea></div></div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('opdModal')">Cancel</button>
+      <button class="btn-primary" onclick="addOPDEntry()">Save Case</button>
+    </div>
+  </div>
+</div>
+
+<!-- ER MODAL -->
+<div class="modal-overlay" id="erModalOverlay">
+  <div class="modal">
+    <div class="modal-title">🚨 ER Case <button class="modal-close" onclick="closeModal('erModal')">×</button></div>
+    <div class="form-row cols-3">
+      <div class="form-group"><label>Date</label><input type="date" id="erDate"></div>
+      <div class="form-group"><label>Time of Arrival</label><input type="time" id="erTime"></div>
+      <div class="form-group"><label>Triage Category</label>
+        <select id="erTriage">
+          <option value="red">🔴 Red — Critical</option>
+          <option value="orange">🟠 Orange — Urgent</option>
+          <option value="yellow">🟡 Yellow — Semi-urgent</option>
+          <option value="green">🟢 Green — Non-urgent</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Patient (initials/age/sex)</label><input type="text" id="erPatient" placeholder="e.g. A.K., 19M"></div>
+      <div class="form-group"><label>Presenting Complaint</label><input type="text" id="erPC" placeholder="Reason for ER attendance"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div class="form-group"><label>Diagnosis</label><input type="text" id="erDx" placeholder="Working diagnosis in ER"></div>
+      <div class="form-group"><label>Disposition</label>
+        <select id="erDisp"><option>Admitted to ward</option><option>Admitted to ICU</option><option>Discharged home</option><option>Referred to specialist</option><option>OT emergency</option><option>Transferred</option><option>DAMA</option><option>Expired</option></select>
+      </div>
+    </div>
+    <div class="form-row"><div class="form-group"><label>Emergency Management</label><textarea id="erMgmt" placeholder="Resuscitation, immediate treatment, procedures done..."></textarea></div></div>
+    <div class="form-row"><div class="form-group"><label>Learning Points</label><textarea id="erLearn" placeholder="What did you learn from this case?"></textarea></div></div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('erModal')">Cancel</button>
+      <button class="btn-primary" onclick="addEREntry()">Save Case</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA STORE
+// ═══════════════════════════════════════════
+let data = {
+  ward: [], teaching: [], history: [], ot: [], opd: [], er: []
+};
+
+function save() {
+  localStorage.setItem('rmu_portfolio', JSON.stringify(data));
+}
+function load() {
+  const d = localStorage.getItem('rmu_portfolio');
+  if (d) data = JSON.parse(d);
+}
+load();
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+const today = new Date();
+let calYear = today.getFullYear();
+let calMonth = today.getMonth();
+
+function init() {
+  const dateStr = today.toISOString().split('T')[0];
+  document.getElementById('logDate').value = dateStr;
+  document.getElementById('currentDateDisplay').textContent =
+    today.toLocaleDateString('en-PK', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  document.getElementById('logDateLabel').textContent =
+    today.toLocaleDateString('en-PK', { weekday:'long', day:'numeric', month:'long' });
+
+  // pre-fill modal dates
+  ['wDate','tDate','hDate','otDate','opdDate','erDate'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = dateStr;
+  });
+
+  updateStudentInfo();
+  renderCalendar();
+  renderAll();
+  updateStats();
+  updateSummary();
+}
+
+// ═══════════════════════════════════════════
+// STUDENT INFO
+// ═══════════════════════════════════════════
+function updateStudentInfo() {
+  const name = document.getElementById('studentName').value || 'Student Name';
+  const reg  = document.getElementById('regNumber').value  || '——';
+  const unit = document.getElementById('clinicalUnit').value || '—';
+  const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2) || '--';
+  document.getElementById('sidebarName').textContent = name;
+  document.getElementById('sidebarReg').textContent = 'Reg #: ' + reg;
+  document.getElementById('sidebarUnit').textContent = 'Unit: ' + unit;
+  document.getElementById('avatarInitials').textContent = initials;
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function switchPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`[data-page="${page}"]`).classList.add('active');
+  if (page === 'summary') updateSummary();
+}
+
+// ═══════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════
+function openModal(name) {
+  document.getElementById(name + 'Overlay').classList.add('open');
+}
+function closeModal(name) {
+  document.getElementById(name + 'Overlay').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════
+// WARD
+// ═══════════════════════════════════════════
+function addWardEntry() {
+  const entry = {
+    id: Date.now(),
+    date: document.getElementById('wDate').value,
+    time: document.getElementById('wTime').value,
+    ward: document.getElementById('wWard').value,
+    patient: document.getElementById('wPatient').value,
+    bed: document.getElementById('wBed').value,
+    diagnosis: document.getElementById('wDiagnosis').value,
+    status: document.getElementById('wStatus').value,
+    findings: document.getElementById('wFindings').value,
+    investigations: document.getElementById('wInvest').value,
+    plan: document.getElementById('wPlan').value
+  };
+  if (!entry.patient || !entry.diagnosis) { showToast('⚠ Patient & Diagnosis required'); return; }
+  data.ward.push(entry);
+  save(); renderWard(); updateStats(); updateDaySummary(); closeModal('wardModal');
+  showToast('✓ Ward patient added');
+  ['wPatient','wBed','wDiagnosis','wFindings','wInvest','wPlan'].forEach(id => document.getElementById(id).value = '');
+}
+
+function renderWard() {
+  renderTable('wardTableWrap', data.ward, wardRow, wardEmptyState());
+  renderTable('wardFullList', data.ward, wardRowFull, wardEmptyState());
+}
+function wardEmptyState() { return '<div class="empty-state"><div class="empty-icon">🛏</div><p>No ward patients logged</p></div>'; }
+
+function wardRow(e) {
+  return `<tr>
+    <td><span class="tag tag-gray">${e.time||'—'}</span></td>
+    <td><strong>${e.patient}</strong></td>
+    <td>${e.ward} · Bed ${e.bed||'—'}</td>
+    <td>${e.diagnosis}</td>
+    <td><span class="tag ${statusTag(e.status)}">${e.status}</span></td>
+    <td><button class="delete-btn" onclick="deleteEntry('ward','${e.id}')">🗑</button></td>
+  </tr>`;
+}
+function wardRowFull(e) {
+  return `<div style="border:1px solid var(--gray-200);border-radius:10px;padding:14px;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <strong>${e.patient}</strong> · <span class="tag tag-gray">${e.ward}</span> · Bed ${e.bed||'—'}
+        <span class="tag ${statusTag(e.status)}" style="margin-left:6px;">${e.status}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;color:var(--gray-400);">${formatDate(e.date)}</span>
+        <button class="delete-btn" onclick="deleteEntry('ward','${e.id}')">🗑</button>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:13px;">
+      <span style="font-weight:600;color:var(--teal);">Dx:</span> ${e.diagnosis}
+      ${e.findings ? `<div style="margin-top:4px;color:var(--gray-600);">${e.findings}</div>` : ''}
+      ${e.investigations ? `<div style="margin-top:4px;"><span style="font-weight:600;">Ix:</span> ${e.investigations}</div>` : ''}
+      ${e.plan ? `<div style="margin-top:4px;"><span style="font-weight:600;">Plan:</span> ${e.plan}</div>` : ''}
+    </div>
+  </div>`;
+}
+function statusTag(s) {
+  const m = { 'Admitted':'tag-blue','Improving':'tag-teal','Stable':'tag-teal','Deteriorating':'tag-red','Discharged':'tag-gray','LAMA':'tag-gold','Expired':'tag-red' };
+  return m[s] || 'tag-gray';
+}
+
+// ═══════════════════════════════════════════
+// TEACHING
+// ═══════════════════════════════════════════
+function addTeachEntry() {
+  const e = {
+    id: Date.now(),
+    date: document.getElementById('tDate').value,
+    start: document.getElementById('tStart').value,
+    duration: document.getElementById('tDuration').value,
+    topic: document.getElementById('tTopic').value,
+    type: document.getElementById('tType').value,
+    teacher: document.getElementById('tTeacher').value,
+    subject: document.getElementById('tSubject').value,
+    notes: document.getElementById('tNotes').value
+  };
+  if (!e.topic || !e.teacher) { showToast('⚠ Topic & Teacher required'); return; }
+  data.teaching.push(e);
+  save(); renderTeaching(); updateStats(); closeModal('teachModal');
+  showToast('✓ Teaching session logged');
+}
+
+function renderTeaching() {
+  const wrap = document.getElementById('teachTableWrap');
+  if (!data.teaching.length) { wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">📚</div><p>No teaching sessions logged yet</p></div>'; return; }
+  wrap.innerHTML = `<table class="entry-table">
+    <thead><tr><th>Date</th><th>Topic</th><th>Type</th><th>Teacher</th><th>Subject</th><th>Duration</th><th></th></tr></thead>
+    <tbody>${data.teaching.map(e => `<tr>
+      <td>${formatDate(e.date)}</td>
+      <td><strong>${e.topic}</strong>${e.notes ? `<div style="font-size:11px;color:var(--gray-400);margin-top:3px;">${e.notes.slice(0,60)}${e.notes.length>60?'…':''}</div>` : ''}</td>
+      <td><span class="tag tag-purple">${e.type}</span></td>
+      <td>${e.teacher}</td>
+      <td><span class="tag tag-blue">${e.subject}</span></td>
+      <td style="color:var(--gray-400);font-size:12px;">${e.duration}</td>
+      <td><button class="delete-btn" onclick="deleteEntry('teaching','${e.id}')">🗑</button></td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ═══════════════════════════════════════════
+// HISTORY
+// ═══════════════════════════════════════════
+function addHistoryEntry() {
+  const e = {
+    id: Date.now(),
+    date: document.getElementById('hDate').value,
+    patient: document.getElementById('hPatient').value,
+    pc: document.getElementById('hPC').value,
+    duration: document.getElementById('hDuration').value,
+    hpi: document.getElementById('hHPI').value,
+    pmh: document.getElementById('hPMH').value,
+    drug: document.getElementById('hDrug').value,
+    fh: document.getElementById('hFH').value,
+    sh: document.getElementById('hSH').value,
+    exam: document.getElementById('hExam').value,
+    dx: document.getElementById('hDx').value,
+    feedback: document.getElementById('hFeedback').value
+  };
+  if (!e.patient || !e.pc) { showToast('⚠ Patient & Complaint required'); return; }
+  data.history.push(e);
+  save(); renderHistory(); closeModal('historyModal'); showToast('✓ History record saved');
+}
+
+function renderHistory() {
+  const wrap = document.getElementById('historyListWrap');
+  if (!data.history.length) { wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>No history records yet</p></div>'; return; }
+  wrap.innerHTML = data.history.map(e => `
+  <div style="border:1px solid var(--gray-200);border-radius:12px;padding:18px;margin-bottom:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+      <div>
+        <span style="font-size:15px;font-weight:700;">${e.patient}</span>
+        <span style="font-size:12px;color:var(--gray-400);margin-left:10px;">${formatDate(e.date)}</span>
+      </div>
+      <button class="delete-btn" onclick="deleteEntry('history','${e.id}')">🗑</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">
+      <div><strong style="color:var(--teal);">PC:</strong> ${e.pc} · ${e.duration}</div>
+      <div><strong style="color:var(--teal);">Dx:</strong> ${e.dx||'—'}</div>
+      ${e.hpi ? `<div style="grid-column:1/-1;"><strong>HPI:</strong> ${e.hpi}</div>` : ''}
+      ${e.exam ? `<div style="grid-column:1/-1;"><strong>Examination:</strong> ${e.exam}</div>` : ''}
+      ${e.feedback ? `<div style="grid-column:1/-1;background:rgba(201,145,61,0.08);padding:8px;border-radius:6px;border-left:3px solid var(--gold);"><strong>Supervisor Feedback:</strong> ${e.feedback}</div>` : ''}
+    </div>
+  </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// OT
+// ═══════════════════════════════════════════
+function addOTEntry() {
+  const e = {
+    id: Date.now(),
+    date: document.getElementById('otDate').value,
+    ot: document.getElementById('otNum').value,
+    time: document.getElementById('otTime').value,
+    procedure: document.getElementById('otProc').value,
+    type: document.getElementById('otType').value,
+    patient: document.getElementById('otPatient').value,
+    diagnosis: document.getElementById('otDiag').value,
+    surgeon: document.getElementById('otSurgeon').value,
+    role: document.getElementById('otRole').value,
+    notes: document.getElementById('otNotes').value
+  };
+  if (!e.procedure) { showToast('⚠ Procedure name required'); return; }
+  data.ot.push(e);
+  save(); renderOT(); updateStats(); closeModal('otModal'); showToast('✓ OT procedure logged');
+}
+
+function renderOT() {
+  const wrap = document.getElementById('otTableWrap');
+  if (!data.ot.length) { wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">🔪</div><p>No OT procedures logged yet</p></div>'; return; }
+  wrap.innerHTML = `<table class="entry-table">
+    <thead><tr><th>Date</th><th>Procedure</th><th>Patient</th><th>Diagnosis</th><th>Surgeon</th><th>Role</th><th>Type</th><th></th></tr></thead>
+    <tbody>${data.ot.map(e => `<tr>
+      <td>${formatDate(e.date)}<br><span style="font-size:10px;color:var(--gray-400);">${e.ot||''}</span></td>
+      <td><strong>${e.procedure}</strong>${e.notes?`<div style="font-size:11px;color:var(--gray-400);margin-top:2px;">${e.notes.slice(0,50)}…</div>`:''}</td>
+      <td>${e.patient||'—'}</td>
+      <td>${e.diagnosis||'—'}</td>
+      <td>${e.surgeon||'—'}</td>
+      <td><span class="tag tag-teal">${e.role}</span></td>
+      <td><span class="tag ${e.type==='Emergency'?'tag-red':'tag-blue'}">${e.type}</span></td>
+      <td><button class="delete-btn" onclick="deleteEntry('ot','${e.id}')">🗑</button></td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ═══════════════════════════════════════════
+// OPD
+// ═══════════════════════════════════════════
+function addOPDEntry() {
+  const e = {
+    id: Date.now(),
+    date: document.getElementById('opdDate').value,
+    time: document.getElementById('opdTime').value,
+    clinic: document.getElementById('opdClinic').value,
+    patient: document.getElementById('opdPatient').value,
+    pc: document.getElementById('opdPC').value,
+    dx: document.getElementById('opdDx').value,
+    disposition: document.getElementById('opdDisp').value,
+    notes: document.getElementById('opdNotes').value
+  };
+  if (!e.pc) { showToast('⚠ Presenting complaint required'); return; }
+  data.opd.push(e);
+  save(); renderOPD(); updateStats(); updateDaySummary(); closeModal('opdModal'); showToast('✓ OPD case saved');
+}
+
+function renderOPD() {
+  const wrap = document.getElementById('opdTableWrap');
+  const wrap2 = document.getElementById('opdFullWrap');
+  const tbl = data.opd.length ? opdTable(data.opd) : '<div class="empty-state"><div class="empty-icon">🩺</div><p>No OPD cases yet</p></div>';
+  if (wrap) wrap.innerHTML = tbl;
+  if (wrap2) wrap2.innerHTML = tbl;
+}
+function opdTable(arr) {
+  return `<table class="entry-table">
+    <thead><tr><th>Date</th><th>Time</th><th>Clinic</th><th>Patient</th><th>Complaint</th><th>Diagnosis</th><th>Disposition</th><th></th></tr></thead>
+    <tbody>${arr.map(e => `<tr>
+      <td>${formatDate(e.date)}</td>
+      <td>${e.time||'—'}</td>
+      <td><span class="tag tag-blue">${e.clinic}</span></td>
+      <td>${e.patient||'—'}</td>
+      <td>${e.pc}</td>
+      <td><strong>${e.dx||'—'}</strong></td>
+      <td><span class="tag tag-gray">${e.disposition}</span></td>
+      <td><button class="delete-btn" onclick="deleteEntry('opd','${e.id}')">🗑</button></td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ═══════════════════════════════════════════
+// ER
+// ═══════════════════════════════════════════
+function addEREntry() {
+  const e = {
+    id: Date.now(),
+    date: document.getElementById('erDate').value,
+    time: document.getElementById('erTime').value,
+    triage: document.getElementById('erTriage').value,
+    patient: document.getElementById('erPatient').value,
+    pc: document.getElementById('erPC').value,
+    dx: document.getElementById('erDx').value,
+    disposition: document.getElementById('erDisp').value,
+    management: document.getElementById('erMgmt').value,
+    learning: document.getElementById('erLearn').value
+  };
+  if (!e.pc) { showToast('⚠ Presenting complaint required'); return; }
+  data.er.push(e);
+  save(); renderER(); updateStats(); updateDaySummary(); closeModal('erModal'); showToast('✓ ER case saved');
+}
+
+function renderER() {
+  const wrap = document.getElementById('erTableWrap');
+  const wrap2 = document.getElementById('erFullWrap');
+  const html = data.er.length ? erTable(data.er) : '<div class="empty-state"><div class="empty-icon">🚑</div><p>No ER cases yet</p></div>';
+  if (wrap) wrap.innerHTML = html;
+  if (wrap2) wrap2.innerHTML = html;
+}
+function erTable(arr) {
+  const triageColor = { red:'tag-red', orange:'tag-gold', yellow:'tag-gray', green:'tag-teal' };
+  const triageLabel = { red:'🔴 Critical', orange:'🟠 Urgent', yellow:'🟡 Semi-urgent', green:'🟢 Non-urgent' };
+  return `<table class="entry-table">
+    <thead><tr><th>Date</th><th>Time</th><th>Triage</th><th>Patient</th><th>Complaint</th><th>Diagnosis</th><th>Disposition</th><th></th></tr></thead>
+    <tbody>${arr.map(e => `<tr>
+      <td>${formatDate(e.date)}</td>
+      <td>${e.time||'—'}</td>
+      <td><span class="tag ${triageColor[e.triage]||'tag-gray'}">${triageLabel[e.triage]||e.triage}</span></td>
+      <td>${e.patient||'—'}</td>
+      <td>${e.pc}</td>
+      <td><strong>${e.dx||'—'}</strong></td>
+      <td><span class="tag tag-gray">${e.disposition}</span></td>
+      <td><button class="delete-btn" onclick="deleteEntry('er','${e.id}')">🗑</button></td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ═══════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════
+function deleteEntry(type, id) {
+  data[type] = data[type].filter(e => e.id != id);
+  save(); renderAll(); updateStats(); updateDaySummary(); updateSummary();
+  showToast('Entry removed');
+}
+
+// ═══════════════════════════════════════════
+// STATS & SUMMARY
+// ═══════════════════════════════════════════
+function updateStats() {
+  document.getElementById('statPatients').textContent = data.ward.length + data.opd.length + data.er.length;
+  document.getElementById('statOT').textContent = data.ot.length;
+  document.getElementById('statTeaching').textContent = data.teaching.length;
+  const days = new Set([...data.ward, ...data.opd, ...data.er, ...data.ot, ...data.teaching].map(e=>e.date)).size;
+  document.getElementById('statDays').textContent = days;
+}
+
+function updateDaySummary() {
+  const d = document.getElementById('logDate').value;
+  document.getElementById('dsWard').textContent    = data.ward.filter(e=>e.date===d).length;
+  document.getElementById('dsPatients').textContent= data.opd.filter(e=>e.date===d).length;
+  document.getElementById('dsER').textContent      = data.er.filter(e=>e.date===d).length;
+  document.getElementById('dsOT').textContent      = data.ot.filter(e=>e.date===d).length;
+  document.getElementById('dsTeach').textContent   = data.teaching.filter(e=>e.date===d).length;
+}
+
+function updateSummary() {
+  document.getElementById('sumTotal').textContent = data.ward.length + data.opd.length + data.er.length;
+  document.getElementById('sumWard').textContent  = data.ward.length;
+  document.getElementById('sumOPD').textContent   = data.opd.length;
+  document.getElementById('sumER').textContent    = data.er.length;
+  document.getElementById('sumOT').textContent    = data.ot.length;
+  document.getElementById('sumTeach').textContent = data.teaching.length;
+
+  // Competencies
+  const grid = document.getElementById('competencyGrid');
+  const comps = [
+    { name:'Ward Rounds', count: data.ward.length, target: 50 },
+    { name:'History Taking', count: data.history.length, target: 20 },
+    { name:'OPD Cases', count: data.opd.length, target: 100 },
+    { name:'ER Cases', count: data.er.length, target: 30 },
+    { name:'OT Procedures', count: data.ot.length, target: 20 },
+    { name:'Teaching Sessions', count: data.teaching.length, target: 30 },
+  ];
+  grid.innerHTML = comps.map(c => {
+    const pct = Math.min(100, Math.round(c.count/c.target*100));
+    return `<div class="competency-item">
+      <h4>${c.name}</h4>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="competency-count">${c.count} / ${c.target} &nbsp;·&nbsp; ${pct}%</div>
+    </div>`;
+  }).join('');
+
+  // Teaching topics
+  const topicsWrap = document.getElementById('teachTopicsWrap');
+  if (!data.teaching.length) {
+    topicsWrap.innerHTML = '<div class="empty-state"><div class="empty-icon">📚</div><p>No sessions logged</p></div>';
+  } else {
+    topicsWrap.innerHTML = `<table class="entry-table">
+      <thead><tr><th>Date</th><th>Topic</th><th>Teacher</th><th>Type</th><th>Subject</th></tr></thead>
+      <tbody>${data.teaching.map(e=>`<tr>
+        <td>${formatDate(e.date)}</td>
+        <td><strong>${e.topic}</strong></td>
+        <td>${e.teacher}</td>
+        <td><span class="tag tag-purple">${e.type}</span></td>
+        <td><span class="tag tag-blue">${e.subject}</span></td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  }
+}
+
+function saveDailyLog() {
+  showToast('✓ Daily log saved for ' + formatDate(document.getElementById('logDate').value));
+}
+
+// ═══════════════════════════════════════════
+// RENDER ALL
+// ═══════════════════════════════════════════
+function renderAll() {
+  renderWard(); renderTeaching(); renderHistory(); renderOT(); renderOPD(); renderER();
+  renderCalendar();
+}
+
+// ═══════════════════════════════════════════
+// GENERIC TABLE HELPER
+// ═══════════════════════════════════════════
+function renderTable(wrapId, arr, rowFn, emptyHtml) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap) return;
+  if (!arr.length) { wrap.innerHTML = emptyHtml; return; }
+  wrap.innerHTML = `<table class="entry-table">
+    <thead><tr><th>Time</th><th>Patient</th><th>Location</th><th>Diagnosis</th><th>Status</th><th></th></tr></thead>
+    <tbody>${arr.map(rowFn).join('')}</tbody>
+  </table>`;
+}
+
+// ═══════════════════════════════════════════
+// CALENDAR
+// ═══════════════════════════════════════════
+function renderCalendar() {
+  const label = document.getElementById('calMonthLabel');
+  const grid  = document.getElementById('calGrid');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  label.textContent = months[calMonth] + ' ' + calYear;
+
+  const allDates = [...data.ward,...data.opd,...data.er,...data.ot,...data.teaching].map(e=>e.date);
+
+  const days = ['S','M','T','W','T','F','S'];
+  let html = days.map(d=>`<div class="cal-day-label">${d}</div>`).join('');
+
+  const first = new Date(calYear, calMonth, 1).getDay();
+  for (let i=0;i<first;i++) html += `<div class="cal-day empty"></div>`;
+
+  const total = new Date(calYear, calMonth+1, 0).getDate();
+  const todayStr = today.toISOString().split('T')[0];
+  for (let d=1;d<=total;d++) {
+    const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = ds === todayStr;
+    const hasEntry = allDates.includes(ds);
+    html += `<div class="cal-day${isToday?' today':''}${hasEntry?' has-entry':''}" onclick="jumpToDate('${ds}')">${d}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0)  { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+
+function jumpToDate(ds) {
+  document.getElementById('logDate').value = ds;
+  updateDaySummary();
+  switchPage('daily');
+}
+
+function updateLogDate() { updateDaySummary(); }
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+function formatDate(ds) {
+  if (!ds) return '—';
+  const d = new Date(ds + 'T00:00:00');
+  return d.toLocaleDateString('en-PK', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function exportPortfolio() {
+  const name = document.getElementById('studentName').value || 'Student';
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `RMU_Portfolio_${name.replace(/\s+/g,'_')}_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  showToast('✓ Portfolio exported');
+}
+
+// ═══════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════
+init();
+</script>
+<script>
+// ==========================================
+// CLOUD SYNC & LOGIN SYSTEM (SMART VERSION)
+// ==========================================
+
+const CLOUD_URL = "https://script.google.com/macros/s/AKfycbxqIe62hs8ZpxVWE1o_mNGlQJN1-faDP4acnJsIem-Np-Ful-QyeOflueQqMegclAen/exec"; 
+
+// 1. Student Login System
+function checkLogin() {
+    let studentName = localStorage.getItem("rmu_student_name");
+    let regNumber = localStorage.getItem("rmu_reg_number");
+
+    if (!studentName || !regNumber) {
+        studentName = prompt("Welcome to the Portfolio.\nEnter your Full Name:");
+        regNumber = prompt("Enter your Registration/Roll Number:");
+        
+        if (studentName && regNumber) {
+            localStorage.setItem("rmu_student_name", studentName);
+            localStorage.setItem("rmu_reg_number", regNumber);
+            alert(`Logged in as ${studentName} (${regNumber}).\nYour entries will auto-save to the cloud.`);
+        }
+    }
+    
+    // Update the UI fields if they exist on the page
+    if (document.getElementById('studentName')) {
+        document.getElementById('studentName').value = studentName || "";
+    }
+    if (document.getElementById('regNumber')) {
+        document.getElementById('regNumber').value = regNumber || "";
+    }
+}
+
+// 2. Google Drive Sync Function
+async function syncToCloud(entryType, entryData) {
+    const payload = {
+        studentName: localStorage.getItem("rmu_student_name") || "Unknown Student",
+        regNumber: localStorage.getItem("rmu_reg_number") || "Unknown Reg",
+        type: entryType,
+        details: entryData
+    };
+
+    try {
+        fetch(CLOUD_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'text/plain',
+            },
+            body: JSON.stringify(payload)
+        });
+        console.log("Auto-saved " + entryType + " to Cloud");
+    } catch (error) {
+        console.error("Cloud sync failed. Data saved locally.", error);
+    }
+}
+
+// 3. Smart Wrapper (Automatically links to your existing functions!)
+window.addEventListener('load', function() {
+    checkLogin();
+
+    // Map your existing functions to their corresponding data arrays
+    const syncMap = {
+        'addWardEntry': { type: 'Ward Patient', array: 'ward' },
+        'addTeachEntry': { type: 'Teaching Session', array: 'teaching' },
+        'addOTEntry': { type: 'OT Procedure', array: 'ot' },
+        'addOPDEntry': { type: 'OPD Case', array: 'opd' },
+        'addEREntry': { type: 'ER Case', array: 'er' },
+        'addHistoryEntry': { type: 'History Record', array: 'history' }
+    };
+
+    // Automatically upgrade every save function to include Cloud Sync
+    for (const [funcName, config] of Object.entries(syncMap)) {
+        if (typeof window[funcName] === 'function') {
+            const originalFunc = window[funcName];
+            
+            window[funcName] = function() {
+                // Check how many items exist before saving
+                const beforeLen = (data && data[config.array]) ? data[config.array].length : 0;
+                
+                // Run your normal local save function
+                originalFunc.apply(this, arguments);
+                
+                // Check how many items exist after saving
+                const afterLen = (data && data[config.array]) ? data[config.array].length : 0;
+                
+                // If a new item was added successfully, send it to Google Sheets
+                if (afterLen > beforeLen) {
+                    const newEntry = data[config.array][afterLen - 1];
+                    syncToCloud(config.type, newEntry);
+                }
+            };
+        }
+    }
+});
+</script>
+</body>
+</html>
